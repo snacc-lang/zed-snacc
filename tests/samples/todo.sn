@@ -29,7 +29,7 @@ main := (sys: System) -> Result {
 change := (tasks: &mut List(Task), command: &Command) -> Result((), str) {
     command is {
         Add(text) and text.len() == 0 => return Err("say what there is to do")
-        Add(text) => tasks.push!(Task(text.join(" ")))
+        Add(text) => tasks.push(Task(text.join(" ")))
         Done(number) => {
             if number < 1 or number > tasks.len() { return Err("there is no task {number}") }
             tasks[number - 1].done = True

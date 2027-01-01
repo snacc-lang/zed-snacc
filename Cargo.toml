@@ -3,7 +3,7 @@ name = "zed_snacc"
 version = "0.1.0"
 edition = "2024"
 publish = false
-license = "BSL-1.0"
+license = "Unlicense"
 
 [lib]
 crate-type = ["cdylib"]

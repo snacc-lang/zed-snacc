@@ -63,4 +63,4 @@ Tell us in the [issues](https://github.com/snacc-lang/zed-snacc/issues), we'd lo
 
 ## License
 
-[Boost Software License 1.0](LICENSE).
+[The Unlicense](LICENSE).

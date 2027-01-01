@@ -1,0 +1,12 @@
+{
+  "main": {
+    "prefix": "main",
+    "description": "where a program starts",
+    "body": ["main := (sys: System) {", "    $0", "}"]
+  },
+  "test": {
+    "prefix": "test",
+    "description": "a test",
+    "body": ["test \"${1:what holds}\" {", "    $0", "}"]
+  }
+}

@@ -1,0 +1,28 @@
+// A thing with a size.
+pub Sized := interface { size: (&Self) -> int }
+
+Shape := Circle(radius: int) | Square(side: int) {
+    pub size := (&self) -> int {
+        self is {
+            Circle(r) => r * r
+            Square(s) => s * s
+        }
+    }
+    + := (&self, other: &Shape) -> int { self.size() + other.size() }
+}
+
+main := (sys: System) {
+    mut total := 0
+    for shape in [Shape.Circle(1), Shape.Square(2)] {
+        total += shape.size()
+    }
+    sys.stdout.print("total {total}\n")
+}
+
+test "sizes add" {
+    Shape.Circle(1) + Shape.Square(2) == 5
+}
+
+test "a \"quoted\" name" {
+    True
+}

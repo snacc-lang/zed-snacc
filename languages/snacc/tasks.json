@@ -1,0 +1,45 @@
+[
+  {
+    "label": "snacc run $ZED_FILENAME",
+    "command": "snacc",
+    "args": ["run", "$ZED_FILE"],
+    "tags": ["snacc-main"]
+  },
+  {
+    "label": "snacc test: $ZED_CUSTOM_SNACC_TEST",
+    "command": "snacc",
+    "args": ["test", "$ZED_FILE", "--only", "$ZED_CUSTOM_SNACC_TEST", "--exact"],
+    "tags": ["snacc-test"]
+  },
+  {
+    "label": "snacc test, from the project: $ZED_CUSTOM_SNACC_TEST",
+    "command": "snacc",
+    "args": ["test", "$ZED_WORKTREE_ROOT", "--only", "$ZED_CUSTOM_SNACC_TEST", "--exact"],
+    "tags": ["snacc-test"]
+  },
+  {
+    "label": "snacc test $ZED_FILENAME",
+    "command": "snacc",
+    "args": ["test", "$ZED_FILE"]
+  },
+  {
+    "label": "snacc run",
+    "command": "snacc",
+    "args": ["run", "$ZED_WORKTREE_ROOT"]
+  },
+  {
+    "label": "snacc test",
+    "command": "snacc",
+    "args": ["test", "$ZED_WORKTREE_ROOT"]
+  },
+  {
+    "label": "snacc build",
+    "command": "snacc",
+    "args": ["build", "$ZED_WORKTREE_ROOT"]
+  },
+  {
+    "label": "snacc check",
+    "command": "snacc",
+    "args": ["check", "$ZED_WORKTREE_ROOT"]
+  }
+]

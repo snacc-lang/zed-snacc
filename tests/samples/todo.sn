@@ -1,0 +1,59 @@
+// A to-do list, kept in todo.json where you start it.
+// snacc run examples/small/todo.sn add buy tea, then show, and done 1
+
+use std.cli
+use std.encoding.json
+use std.fs
+use std.lists
+use std.strings
+use std.testing
+
+Command :=
+    @cli.Help("add a task") Add(@cli.Rest text: List(str)) |
+    @cli.Help("tick off a task") Done(@cli.Arg number: int) |
+    @cli.Help("show all tasks") Show
+
+Task := (text: str, done: bool = False)
+
+main := (sys: System) -> Result {
+    command: Command = cli.args(&sys)
+    mut tasks := load(&sys.fs)?
+    change(&mut tasks, &command)?
+    save(&sys.fs, &tasks)?
+    for (i, task) in tasks.enumerate() {
+        sys.stdout.print("{i + 1} [{ task.done => "x", " " }] {task.text}")
+    }
+    Ok(())
+}
+
+change := (tasks: &mut List(Task), command: &Command) -> Result((), str) {
+    command is {
+        Add(text) and text.len() == 0 => return Err("say what there is to do")
+        Add(text) => tasks.push!(Task(text.join(" ")))
+        Done(number) => {
+            if number < 1 or number > tasks.len() { return Err("there is no task {number}") }
+            tasks[number - 1].done = True
+        }
+        Show => ()
+    }
+    Ok(())
+}
+
+file := "todo.json"
+load := (dir: &fs.Reader) -> Result(List(Task)) {
+    not dir.has(file) => Ok([])
+    Ok(json.parse(fs.read_str(dir, file)?).context(file)?)
+}
+save := (dir: &fs.Writer, tasks: &List(Task)) -> Result {
+    Ok(dir.write_atomic(file, &json.print(tasks, indent = 2)?.bytes())?)
+}
+
+test "tasks are still there the next time" {
+    dir := testing.dir([])
+    mut tasks := load(&dir)?
+    change(&mut tasks, &Add(["buy", "tea"]))?
+    change(&mut tasks, &Done(1))?
+    save(&dir, &tasks)?
+    load(&dir)? == [Task("buy tea", True)]
+    change(&mut tasks, &Done(2)) == Err("there is no task 2")
+}

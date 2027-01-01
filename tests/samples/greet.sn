@@ -1,0 +1,20 @@
+// Says hello to everybody you name.
+// snacc run examples/small/greet.sn ada grace alan
+
+use std.lists
+use std.strings
+
+main := (sys: System) { sys.stdout.print(greeting(&sys.args())) }
+
+greeting := (names: &List(str)) -> str {
+    names.len() == 0 => "hello, whoever you are"
+    names.len() == 1 => "hello {names[0]}"
+    last := names.len() - 1
+    "hello {names.take(last).join(", ")} and {names[last]}"
+}
+
+test "nobody, one and many" {
+    greeting(&[]) == "hello, whoever you are"
+    greeting(&["ada"]) == "hello ada"
+    greeting(&["ada", "grace", "alan"]) == "hello ada, grace and alan"
+}

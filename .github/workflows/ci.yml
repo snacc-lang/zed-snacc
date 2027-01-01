@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  extension:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, path: extension }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, repository: snacc-lang/snacc, path: snacc }
+      - run: rustup toolchain install stable --profile minimal -c clippy,rustfmt -t wasm32-wasip2 && rustup default stable
+      - run: cargo fmt --check
+        working-directory: extension
+      - run: cargo clippy --locked --all-targets -- -D warnings
+        working-directory: extension
+      - name: Every query against the grammar
+        run: cargo test --locked
+        working-directory: extension
+      - name: The grammar reads the examples of snacc
+        run: cargo test --locked --test queries -- --ignored
+        working-directory: extension
+        env:
+          SNACC_EXAMPLES: ${{ github.workspace }}/snacc/examples
+      - run: cargo build --locked --target wasm32-wasip2
+        working-directory: extension

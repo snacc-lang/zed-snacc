@@ -13,6 +13,6 @@ languages = ["snacc"]
 
 [grammars.snacc]
 repository = "https://github.com/snacc-lang/tree-sitter-snacc"
-commit = "0ede0e21795756ea9657cb4f92e6ac5098795792"
+commit = "92f44107d4ec260ece64d91cae683e5a5e8060a3"
 
 [debug_locators.snacc]
